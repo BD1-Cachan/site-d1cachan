@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BD1 Cachan//Prepa D1//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:portes-ouvertes-2027-01-23@d1cachan.fr
+DTSTAMP:20261126T120000Z
+DTSTART:20270123T080000Z
+DTEND:20270123T110000Z
+SUMMARY:Portes ouvertes – Prépa D1 Cachan
+LOCATION:Lycée polyvalent de Cachan\, 63 avenue du Président-Wilson\, 942
+ 35 Cachan
+DESCRIPTION:Journée portes ouvertes de la classe préparatoire ENS Rennes 
+ D1 du lycée de Cachan : rencontrer les enseignants et les étudiants\, vi
+ siter la classe. https://d1cachan.fr/#candidater
+URL:https://d1cachan.fr/#candidater
+END:VEVENT
+END:VCALENDAR
