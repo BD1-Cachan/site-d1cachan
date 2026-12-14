@@ -278,11 +278,15 @@ h2{font-size:clamp(2.3rem,5.4vw,4.6rem);line-height:1;letter-spacing:-.04em}
 h3{font-size:1.5rem;line-height:1.12;letter-spacing:-.02em}
 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.15rem,4vw,3rem)}
-.lead,.prose p,.why p,.opt p,.opt li,.paths .more p,.paths .more li,.faq .ans p,.results li span,.drawers .more p,.legal-item p{text-wrap:pretty;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:12 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5;-webkit-hyphenate-limit-lines:1}
+.lead,.prose p,.why p,.opt p,.opt li,.paths .more p,.paths .more li,.faq .ans p,.results li span,.drawers .more p,.legal-item p,.pkeys li span,.promo-desc,.subjects li>span,.note,.steps li>span,.callout p,footer p{text-wrap:pretty;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:12 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5;-webkit-hyphenate-limit-lines:1}
 /* colonnes trop étroites pour une belle justification : alignement à gauche, sans trous ni tirets */
 .jl{text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+.nohy{hyphens:manual!important;-webkit-hyphens:manual!important}
+.jh{hyphenate-limit-chars:7 3 3!important;-webkit-hyphenate-limit-before:3!important;-webkit-hyphenate-limit-after:3!important;-webkit-hyphenate-limit-lines:no-limit!important}
 /* sur téléphone, le justifié creuse de grands blancs entre les mots : alignement à gauche */
-@media (max-width:700px){.lead,.prose p,.why p,.opt p,.opt li,.paths .more p,.paths .more li,.faq .ans p,.results li span,.drawers .more p,.legal-item p{text-align:left}}
+/* justifié partout : plus de retour à gauche sur téléphone */
+/* téléphone : colonnes trop étroites pour une justification régulière, texte aligné à gauche avec césure discrète */
+@media (max-width:700px){.lead,.prose p,.why p,.opt p,.opt li,.paths .more p,.paths .more li,.faq .ans p,.results li span,.drawers .more p,.legal-item p,.pkeys li span,.promo-desc,.subjects li>span,.note,.steps li>span,.callout p,footer p{text-align:left;hyphenate-limit-chars:8 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;-webkit-hyphenate-limit-lines:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -582,6 +586,7 @@ html{overflow-x:clip}
 .opt p{color:var(--muted);font-size:.98rem}
 .opt ul{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:.5rem;font-size:.97rem}
 .opt li::marker{color:var(--olive)}
+@media (min-width:861px){.options{grid-template-rows:repeat(4,auto)}.options .opt{grid-row:span 4;grid-template-rows:subgrid;row-gap:1rem}.options .opt h3{align-self:end}}
 @media (max-width:860px){.options{grid-template-columns:1fr}}
 
 /* débouchés */
@@ -595,12 +600,45 @@ html{overflow-x:clip}
 .paths .plus{border:1px solid var(--dark-line);color:var(--gold)}
 .paths summary:hover h3{color:var(--gold);transform:translateX(.4rem)}
 .paths details[open] .plus{transform:rotate(45deg);background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
-.paths .more{padding:0 0 1.8rem;display:grid;gap:.9rem}
-.paths .more p,.paths .more li{color:var(--dark-muted);font-size:.97rem}
-.paths .more ul{margin:0;padding-left:1.1em;display:grid;gap:.4rem}
+.paths .more{padding:.2rem 0 2.2rem;display:grid;gap:1.25rem}
+.paths .more p,.paths .more li{color:var(--dark-muted);font-size:.97rem;line-height:1.75}
+.paths .more ul{margin:0;padding-left:1.1em;display:grid;gap:.65rem}
 .paths .more li::marker{color:var(--gold)}
 .paths .more h4{font-size:1.2rem;letter-spacing:-.02em;margin-top:.3rem;color:var(--dark-fg)}
 @media (max-width:860px){.paths{grid-template-columns:1fr}}
+/* Débouchés : sur ordinateur, le tiroir s'ouvre dans un panneau pleine largeur sous sa rangée, sans déplacer les autres ;
+   sur téléphone, accordéon avec onglets. Un seul tiroir ouvert à la fois. */
+.paths .m-intro,.paths .m-groups,.paths .m-g,.paths .m-bi{display:grid;gap:1.2rem;min-width:0}
+.paths .m-t{margin:.3rem 0 0}
+.paths .m-tabs{display:none}
+.paths .rowp{grid-column:1/-1;height:0;overflow:hidden}
+.paths .rowp.open{border-bottom:1px solid var(--dark-line)}
+.paths .rowp-in{padding:.6rem 0 2.4rem}
+.paths details.act .plus{transform:rotate(45deg);background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.paths details.act summary h3{color:var(--gold)}
+@media (min-width:861px){
+  .paths .rowp .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem clamp(1.5rem,4vw,3.5rem);align-items:stretch;padding:0}
+  .paths .rowp .more.odd2 .m-intro{grid-column:var(--ic,1);padding:.3rem 0 .2rem}
+  .paths .rowp .more.odd2 .m-groups>.m-g:first-child{grid-column-start:1}
+  .paths .rowp .m-groups{display:contents}
+  .paths .rowp .m-intro{align-content:start;padding:1.5rem 1.6rem 0 0}
+  .paths .rowp .m-g{align-content:start;gap:.85rem;padding:1.5rem 1.6rem 1.65rem;border:1px solid var(--dark-line);border-radius:1rem;background:rgba(237,234,226,.03)}
+  .paths .rowp .m-t{margin:0}
+  .paths .rowp .more.flat{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.5rem,4vw,3.5rem)}
+  .paths .rowp .more.flat .m-intro{display:contents}
+  .paths .rowp .more.flat.one .m-intro p{max-width:68ch}
+}
+@media (max-width:860px){
+  .paths .rowp{display:none}
+  .paths .m-tabs{display:flex;flex-wrap:nowrap;gap:.45rem;overflow-x:auto;scrollbar-width:none;margin:.3rem 0 0;padding:0;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  .paths .m-tabs::-webkit-scrollbar{display:none}
+  .paths .m-tabs button{appearance:none;flex:none;white-space:nowrap;font:500 .84rem/1 var(--sans);color:var(--dark-muted);background:transparent;border:1px solid var(--dark-line);border-radius:999px;padding:.6rem .9rem;cursor:pointer;transition:color .3s,border-color .3s,background-color .3s}
+  .paths .m-tabs button[aria-selected="true"]{color:var(--gold);border-color:var(--gold);background:rgba(196,154,60,.1)}
+  .paths .more:not(.flat) .m-groups{display:grid}
+  .paths .more:not(.flat) .m-g{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+  .paths .more:not(.flat) .m-g.on{opacity:1;visibility:visible;transition:opacity .45s .1s,visibility 0s}
+  .paths .more:not(.flat) .m-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
 @supports (interpolate-size:allow-keywords){
   .paths details,.faq details,.drawers details{interpolate-size:allow-keywords}
   .paths details::details-content,.faq details::details-content,.drawers details::details-content{height:0;overflow:hidden;transition:height .55s var(--ease),content-visibility .55s allow-discrete}
@@ -617,14 +655,16 @@ html{overflow-x:clip}
 /* Promotion 2026 : sous-rubrique claire, chiffres clés, puis anneau en dégradé révélé par « Voir le détail » */
 #promotion{padding-top:clamp(3.5rem,7vw,6rem);padding-bottom:clamp(2rem,5vw,5rem)}
 .pcard{position:relative;border-radius:var(--r);padding:clamp(1.6rem,4.5vw,3.6rem);background:linear-gradient(180deg,#FFFDF9 0%,#F6F0E4 100%);border:1px solid #E8E0CF;box-shadow:inset 0 1px 0 #fff,0 1.6rem 3rem -2.6rem rgba(90,62,20,.3)}
-.pc-top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:end}
+.pc-top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:stretch}
+.pc-top .head{align-self:start}
+.pkeys{display:flex;flex-direction:column;justify-content:space-between}
 .pcard .head{margin:0}
 .pcard .head h2{font-size:clamp(2.1rem,3.8vw,3.4rem)}
 .pkeys{list-style:none;margin:0;padding:0}
-.pkeys li{display:grid;grid-template-columns:clamp(3.4rem,6vw,5rem) minmax(0,1fr);gap:1.2rem;align-items:center;padding:1.15rem 0;border-top:1px solid var(--line)}
+.pkeys li{display:grid;grid-template-columns:clamp(3.4rem,6vw,5rem) minmax(0,1fr);gap:clamp(1.2rem,2.5vw,2rem);align-items:center;padding:clamp(1.4rem,2.6vw,2rem) 0;border-top:1px solid var(--line)}
 .pkeys li:last-child{border-bottom:1px solid var(--line)}
 .pkeys strong{font-size:clamp(3.4rem,6vw,5rem);font-weight:400;line-height:.95;letter-spacing:-.06em;color:#C49A3C;background:linear-gradient(160deg,#9E7621 8%,#C49A3C 45%,#E6C766 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.06em}
-.pkeys span{color:var(--muted);text-align:left}
+.pkeys span{color:var(--muted)}
 .pkeys span b{color:var(--ink);font-weight:500}
 .promo-more{appearance:none;margin-top:clamp(1.6rem,3vw,2.4rem);display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.6);border:1px solid var(--line);color:var(--ink);font:500 .9rem/1 var(--sans);padding:.8rem 1.25rem;border-radius:999px;cursor:pointer;transition:border-color .3s,background-color .3s,color .3s}
 .promo-more span{display:inline-block;transition:transform .6s var(--ease)}
@@ -658,6 +698,7 @@ html{overflow-x:clip}
 .lg.focus li:not(.hi){opacity:.38}
 .promo-src{font-size:.8rem;color:#9A9384;margin:1.2rem 0 0}
 @media (max-width:860px){.pc-top,.promo{grid-template-columns:1fr}.dn{width:min(72%,15.5rem)}}
+@media (max-width:560px){.pkeys li{grid-template-columns:2.4rem minmax(0,1fr);gap:1rem}.pkeys strong{font-size:3rem}}
 @media (max-width:520px){.lg li{grid-template-columns:.75rem minmax(0,1fr) auto;gap:.7rem}.lg li span{display:none}}
 @media (prefers-reduced-motion:reduce){.dn svg,.dn-c,.dn-glow,.lg li,.dn .msk{transition:none!important}}
 
@@ -992,7 +1033,6 @@ sup{font-size:.68em;line-height:0;vertical-align:super}
     </div>
     <div class="options">
       <article class="opt reveal">
-        <p class="eyebrow">Option</p>
         <h3>Droit public</h3>
         <p class="line">Le prolongement naturel du double cursus. L'option reprend les matières de droit public étudiées à l'université et les approfondit en prépa.</p>
         <ul>
@@ -1003,7 +1043,6 @@ sup{font-size:.68em;line-height:0;vertical-align:super}
         <p class="line">Pour les étudiants qui aiment l'argumentation juridique et veulent arriver en L3 avec une solide culture de droit public.</p>
       </article>
       <article class="opt reveal">
-        <p class="eyebrow">Option</p>
         <h3>Mathématiques appliquées et statistiques</h3>
         <p class="line">Une option tournée vers les outils quantitatifs : statistiques et mathématiques appliquées. Elle complète l'économie et ouvre vers les parcours qui demandent un profil à la fois juridique et quantitatif.</p>
         <ul>
@@ -1045,11 +1084,13 @@ sup{font-size:.68em;line-height:0;vertical-align:super}
           <h4>En droit des affaires, les plus nombreux</h4>
           <p>Le magistère Juriste d'affaires de Paris 2 Panthéon-Assas, le magistère Droit des activités économiques de Paris 1 Panthéon-Sorbonne, le magistère Juriste d'affaires international et européen de Nancy, le magistère Juriste d'affaires franco-britannique de Rennes, ou encore les magistères et DJCE de Montpellier, d'Aix-Marseille, de Dijon et de Strasbourg.</p>
           <h4>En droit public et à l'international</h4>
-          <p>Le magistère Droit public appliqué de Montpellier, le magistère Droit public des affaires d'Aix-Marseille et le magistère Relations internationales et action à l'étranger de Paris 1 Panthéon-Sorbonne.</p>
-          <h4>D'autres horizons</h4>
-          <p>Le magistère Droit des technologies de l'information et de la communication de Poitiers, ou le magistère Droit, journalisme et communication d'Aix-Marseille.</p>
+          <p>Le magistère Droit public appliqué de Montpellier, le magistère Droit public des affaires d'Aix-Marseille et le magistère Relations internationales et action à l'étranger de Paris 1 Panthéon-Sorbonne. Ils préparent aux carrières des administrations, des collectivités et des entreprises qui travaillent avec la puissance publique, ainsi qu'aux métiers de l'action internationale.</p>
+          <h4>En économie</h4>
+          <p>Le magistère de sciences économiques de Bordeaux s'adresse aux étudiants qui ont suivi l'option mathématiques. Cette option est par ailleurs plutôt rare. Parmi les classes préparatoires D1, peu d'entre elles la proposent. Elle ouvre donc aux étudiants de Cachan des parcours en économie quantitative auxquels un profil uniquement juridique accède difficilement. <a class="ulink" href="https://magistere.economie.u-bordeaux.fr/" target="_blank" rel="noopener">Le magistère sur le site de l'université de Bordeaux</a></p>
           <h4>À l'ENS Rennes</h4>
           <p>Le magistère Droit et globalisation économique accueille chaque année une vingtaine d'étudiants sur dossier et entretien. Ils suivent la même formation que les élèves recrutés sur concours. <a class="ulink" href="https://dem.ens-rennes.fr/admission/admissions-paralleles/magistere-droit-et-globalisation-economique" target="_blank" rel="noopener">Le magistère sur le site de l'ENS Rennes</a></p>
+          <h4>D'autres horizons</h4>
+          <p>Le magistère Droit des technologies de l'information et de la communication de Poitiers, ou le magistère Droit, journalisme et communication d'Aix-Marseille. Ces formations croisent le droit avec le numérique ou les médias, et mènent à des métiers plus spécialisés, en entreprise comme dans la presse.</p>
         </div>
       </details>
       <details>
@@ -1059,7 +1100,7 @@ sup{font-size:.68em;line-height:0;vertical-align:super}
           <h4>Le concours Ecricome D1-D2</h4>
           <p>Un concours réservé aux étudiants de CPGE D1 et D2, commun à cinq écoles : NEOMA Business School, KEDGE Business School, Rennes School of Business, EM Strasbourg et Montpellier Business School. Les mêmes écoles recrutent aussi par le concours Tremplin, ouvert à tous les titulaires d'un bac+2.</p>
           <h4>Les concours propres aux écoles</h4>
-          <p>L'EDHEC réserve une centaine de places aux étudiants de D1 et de D2, notamment pour sa filière Business Law and Management, en double diplôme avec un master de droit des affaires. SKEMA Business School, TBS Education et Grenoble École de Management recrutent également par leurs concours d'admission parallèle. <a class="ulink" href="https://www.ecricome.org/concours-ecricome-d1-d2/" target="_blank" rel="noopener">Le concours Ecricome D1-D2</a></p>
+          <p>L'EDHEC réserve une centaine de places aux étudiants de D1 et de D2, notamment pour sa filière <span class="nohy" lang="en">Business Law and Management</span>, en double diplôme avec un master de droit des affaires. SKEMA Business School, TBS Education et Grenoble École de Management recrutent également par leurs concours d'admission parallèle. <a class="ulink" href="https://www.ecricome.org/concours-ecricome-d1-d2/" target="_blank" rel="noopener">Le concours Ecricome D1-D2</a></p>
         </div>
       </details>
       <details>
@@ -1098,8 +1139,9 @@ sup{font-size:.68em;line-height:0;vertical-align:super}
       <div class="pc-top">
         <div class="head"><p class="eyebrow">Promotion 2026</p><h2 id="promo-t">Les admissions de la dernière promotion</h2></div>
         <ul class="pkeys reveal">
-        <li><strong>3</strong><span><b>admissions en magistère</b>, dont le magistère Juriste d'affaires international et européen de Nancy et le magistère Droit et globalisation économique de l'ENS Rennes, intégré sur dossier.</span></li>
-        <li><strong>1</strong><span><b>admission à l'EDHEC</b>, dans la filière Business Law and Management.</span></li>
+        <li><strong>1</strong><span><b>admission à l'ENS Rennes</b> sur dossier, au magistère Droit et globalisation économique.</span></li>
+        <li><strong>2</strong><span><b>admissions en magistère</b>, au magistère Juriste d'affaires international et européen de Nancy.</span></li>
+        <li><strong>1</strong><span><b>admission à l'EDHEC</b>, dans la filière <span class="nohy" lang="en">Business Law and Management</span>.</span></li>
         </ul>
       </div>
       <button class="promo-more" type="button" aria-expanded="false" aria-controls="promo-dt">Voir le détail <span aria-hidden="true">↓</span></button>
@@ -1107,7 +1149,7 @@ sup{font-size:.68em;line-height:0;vertical-align:super}
         <div class="promo">
           <div class="dn">
             <div class="dn-glow" aria-hidden="true"></div>
-            <svg viewBox="0 0 120 120" role="img" aria-label="Poursuite d'études de la promotion 2026 : 77,3 % en licence de droit, 13,6 % en magistère, 4,5 % en licence d'administration publique, 4,5 % en école de commerce."></svg>
+            <svg viewBox="0 0 120 120" role="img" aria-label="Poursuite d'études de la promotion 2026 : 77,3 % en licence de droit, 4,5 % à l'ENS Rennes, 9,1 % en magistère, 4,5 % en licence d'administration publique, 4,5 % en école de commerce."></svg>
             <div class="dn-c"><strong>22</strong><span>étudiants</span></div>
           </div>
           <div class="promo-txt">
@@ -1115,7 +1157,8 @@ sup{font-size:.68em;line-height:0;vertical-align:super}
             <p class="promo-desc">Répartition des 22 étudiants de la promotion 2026 selon leur poursuite d'études à la rentrée suivante.</p>
             <ul class="lg">
               <li data-v="17"><i></i><b>Licence de droit</b><span>17 étudiants</span><em data-p="77.3">77,3 %</em></li>
-              <li data-v="3"><i></i><b>Magistères</b><span>3 étudiants</span><em data-p="13.6">13,6 %</em></li>
+              <li data-v="1"><i></i><b>ENS Rennes</b><span>1 étudiant</span><em data-p="4.5">4,5 %</em></li>
+              <li data-v="2"><i></i><b>Magistère</b><span>2 étudiants</span><em data-p="9.1">9,1 %</em></li>
               <li data-v="1"><i></i><b>Licence d'administration publique</b><span>1 étudiant</span><em data-p="4.5">4,5 %</em></li>
               <li data-v="1"><i></i><b>École de commerce</b><span>1 étudiant</span><em data-p="4.5">4,5 %</em></li>
             </ul>
@@ -1624,7 +1667,7 @@ function scene3d(){
   const flock=new T.Group(),birds=[];flock.visible=false;S.add(flock);
   for(let i=0;i<nB;i++){const g=new T.Group(),l=new T.Mesh(wingG,bMat),r=new T.Mesh(wingG,bMat);r.scale.x=-1;g.add(new T.Mesh(bodyG,bMat),l,r);
     const th=rnd(0,6.3),ph=rnd(-1,1);g.userData={l,r,o:new T.Vector3(Math.cos(th)*rnd(.4,1)*4.2,ph*1.5,Math.sin(th)*rnd(.4,1)*2.6),ph:rnd(0,6.3),f:rnd(10,13),gp:rnd(0,6.3),s:rnd(.85,1.15)};flock.add(g);birds.push(g)}
-  let flyAt=Infinity,flyT=null,dir=1,fy=0,fz=0;
+  let flyAt=Infinity,flyT=null,dir=1,fy=0,fz=0,firstFly=false;const pv=new T.Vector3();/* premier passage des oiseaux 1,5 s plus tôt, dès l'aqueduc terminé */
   const fp=(e,out)=>{/* trajectoire du groupe : traversée en courbe, avec montées et descentes */
     out.set(dir*(-58+e*8.5),fy+2.4*Math.sin(e*.33)+1.1*Math.sin(e*.87+1),fz+7*Math.sin(e*.21));return out};
   const cA=new T.Vector3(),cB=new T.Vector3(),oA=new T.Vector3(),oB=new T.Vector3(),qa=new T.Quaternion(),ax2=new T.Vector3(0,1,0);
@@ -1634,7 +1677,7 @@ function scene3d(){
     fr++;
     /* 1 */
     if(bT!==null){const e=Math.min(1,Math.max(0,(now-bT)/3200)),k=e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;
-      bU.uB.value=-bSpan+k*2*bSpan;if(e>=1){bT=null;bU.uB.value=1e4;R.shadowMap.needsUpdate=true;shT=now+150;flyAt=now+1200}}
+      bU.uB.value=-bSpan+k*2*bSpan;if(e>=1){bT=null;bU.uB.value=1e4;R.shadowMap.needsUpdate=true;shT=now+150;flyAt=now;firstFly=true}}
     if(shT!==null){const e=Math.min(1,Math.max(0,(now-shT)/1400));bU.uSh.value=e*e*(3-2*e);if(e>=1)shT=null}
     aoM.opacity=aoO*bU.uSh.value;
     /* 2 */
@@ -1653,7 +1696,10 @@ function scene3d(){
         m.position.copy(cam.position).addScaledVector(cF,u.d).addScaledVector(cR,x*u.d/CD0).addScaledVector(cUp,y*u.d/CD0);m.quaternion.copy(cam.quaternion)})}
     /* 4 */
     if(!FX.birds||reduce){flock.visible=false;flyT=null}
-    else{if(flyT===null&&now>flyAt){flyT=now;dir=Math.random()<.5?1:-1;fy=rnd(16,20);fz=rnd(-58,-48);flock.visible=true}
+    else{if(flyT===null&&now>flyAt){dir=Math.random()<.5?1:-1;fy=rnd(16,20);fz=rnd(-58,-48);
+        /* point de départ juste hors du cadre : le premier passage entre aussitôt, les suivants ne surgissent jamais à l'intérieur de l'image */
+        flock.updateMatrixWorld();let eo=-6;for(let e=-6;e<=6;e+=.1){fp(e,cA);pv.copy(cA);flock.localToWorld(pv).project(cam);if(dir*pv.x<-1.18)eo=e;else break}
+        flyT=now-1000*(firstFly?eo-1.5:Math.min(0,eo));firstFly=false;flock.visible=true}
       if(flyT!==null){const e=(now-flyT)/1000;fp(e,cA);fp(e+.08,cB);
         birds.forEach(g=>{const u=g.userData;bp(u,e,oA,cA);bp(u,e+.08,oB,cB);g.position.copy(oA);g.lookAt(oB);g.scale.setScalar(u.s);
           const glide=Math.sin(e*.7+u.gp)>.35,w=glide?.18:Math.sin(t*u.f+u.ph)*.85+.1;u.l.rotation.z=w;u.r.rotation.z=-w});
@@ -1742,9 +1788,9 @@ D.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;
 </script>
 <script>
 /* Justifié seulement si la ligne est assez longue (environ 30 em, soit 60 caractères) ; sinon aligné à gauche */
-(()=>{const sel='.lead,.prose p,.why p,.opt p,.opt li,.paths .more p,.paths .more li,.faq .ans p,.results li span,.drawers .more p,.legal-item p';
-const fit=()=>document.querySelectorAll(sel).forEach(e=>{const w=e.clientWidth,cs=getComputedStyle(e),f=parseFloat(cs.fontSize)||16,lh=parseFloat(cs.lineHeight)||f*1.5;if(w)e.classList.toggle('jl',w/f<34||e.clientHeight<lh*2.6)});
-fit();addEventListener('load',fit);let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(fit,120)},{passive:true});
+(()=>{const sel='.lead,.prose p,.why p,.opt p,.opt li,.paths .more p,.paths .more li,.faq .ans p,.results li span,.drawers .more p,.legal-item p,.pkeys li span,.promo-desc,.subjects li>span,.note,.steps li>span,.callout p,footer p';
+const fit=()=>document.querySelectorAll(sel).forEach(e=>{const w=e.clientWidth,cs=getComputedStyle(e),f=parseFloat(cs.fontSize)||16,lh=parseFloat(cs.lineHeight)||f*1.5;if(w)e.classList.toggle('jl',w/f<11)});
+window.__fitJ=fit;fit();addEventListener('load',fit);let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(fit,120)},{passive:true});
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',fit));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
 </script>
 <script>
@@ -1770,5 +1816,88 @@ const b=document.querySelector('#promotion .promo-more'),dt=document.getElementB
 b.addEventListener('click',()=>{const o=!dt.classList.contains('open');clearTimeout(tm);dt.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.firstChild.textContent=o?'Masquer le détail ':'Voir le détail ';
   if(o){tm=setTimeout(()=>play(true),rm?0:260);if(!rm&&innerWidth<861)setTimeout(()=>{const y=P.getBoundingClientRect().top;if(y>innerHeight*.55){const to=scrollY+y-innerHeight*.18;window.__lenis&&window.__lenis.scrollTo?window.__lenis.scrollTo(to,{duration:1.1}):scrollTo({top:to,behavior:'smooth'})}},420)}else play(false);
   if(window.__lenis&&window.__lenis.resize)setTimeout(()=>window.__lenis.resize(),900)});})();
+</script>
+<script>
+/* Débouchés : panneau pleine largeur sur ordinateur, onglets sur téléphone, un seul tiroir ouvert */
+(()=>{const P=document.querySelector('#debouches .paths');if(!P)return;const ds=[...P.querySelectorAll(':scope>details')];
+const KEY={"En droit des affaires, les plus nombreux":["Droit des affaires","affaires"],"En droit public et à l'international":["Droit public et international","public"],"D'autres horizons":["Autres horizons","autres"],"En économie":["Économie","eco"],"À l'ENS Rennes":["ENS Rennes","ens"],"Le concours Ecricome D1-D2":["Ecricome D1-D2"],"Les concours propres aux écoles":["Concours propres aux écoles"]};
+
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
+ds.forEach(d=>{const mo=d.querySelector('.more');d._more=mo;const kids=[...mo.children],intro=document.createElement('div');intro.className='m-intro';
+  if(!kids.some(k=>k.tagName==='H4')){kids.forEach(k=>intro.appendChild(k));mo.appendChild(intro);mo.classList.add('flat');if(kids.filter(k=>k.tagName==='P').length<2)mo.classList.add('one');return}
+  const groups=document.createElement('div');groups.className='m-groups';const tabs=document.createElement('div');tabs.className='m-tabs';tabs.setAttribute('role','tablist');let cur=null;
+  kids.forEach(k=>{if(k.tagName==='H4'){const txt=k.textContent.trim().replace(/ /g,' '),info=KEY[txt]||[txt];const g=document.createElement('div');g.className='m-g';k.classList.add('m-t');
+      if(info[1])g.dataset.k=info[1];
+      const bi=document.createElement('div');bi.className='m-bi';g.append(k,bi);groups.appendChild(g);cur=bi;
+      const tb=document.createElement('button');tb.type='button';tb.setAttribute('role','tab');tb.textContent=info[0];tabs.appendChild(tb)}
+    else if(cur)cur.appendChild(k);else intro.appendChild(k)});
+  const gs=[...groups.children],nb=gs.length+1;mo.classList.toggle('odd2',nb%2===1);mo.style.setProperty('--ic',ds.indexOf(d)%2+1);
+  intro.appendChild(tabs);mo.append(intro,groups);const tbs=[...tabs.children];
+  d._sel=i=>{gs.forEach((g,j)=>g.classList.toggle('on',j===i));tbs.forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)))};d._sel(0);
+  tbs.forEach((b,i)=>b.addEventListener('click',()=>{d._sel(i);const L=b.offsetLeft-tabs.offsetLeft,R2=L+b.offsetWidth;if(L<tabs.scrollLeft||R2>tabs.scrollLeft+tabs.clientWidth)tabs.scrollTo({left:Math.max(0,L-16),behavior:rm?'auto':'smooth'})}))});
+/* une rangée de deux tiroirs, puis son panneau */
+const rows=[];for(let i=0;i<ds.length;i+=2){const p=document.createElement('div');p.className='rowp';const pi=document.createElement('div');pi.className='rowp-in';p.appendChild(pi);(ds[i+1]||ds[i]).after(p);rows.push(p);ds[i]._row=p;if(ds[i+1])ds[i+1]._row=p}
+const mq=matchMedia('(min-width:861px)');let active=null;
+const relayout=()=>{if(window.__lenis&&window.__lenis.resize)window.__lenis.resize();dispatchEvent(new Event('resize'))};
+const anim=(p,from,to,done)=>{if(p._a)p._a.cancel();if(rm){p.style.height=to?'auto':'0px';done&&done();return}p.style.height=to+'px';p._a=p.animate([{height:from+'px'},{height:to+'px'}],{duration:Math.min(800,380+Math.abs(to-from)*.35),easing:E});p._a.onfinish=()=>{p._a=null;p.style.height=to?'auto':'0px';done&&done()}};
+const closeRow=p=>{if(!p._cur)return;const d=p._cur,from=p.getBoundingClientRect().height;d.classList.remove('act');d.querySelector('summary').setAttribute('aria-expanded','false');p._cur=null;
+  anim(p,from,0,()=>{if(!p._cur){d.appendChild(d._more);p.classList.remove('open')}relayout()})};
+const openIn=d=>{const p=d._row,from=p.getBoundingClientRect().height,prev=p._cur;if(prev&&prev!==d){prev.classList.remove('act');prev.querySelector('summary').setAttribute('aria-expanded','false');prev.appendChild(prev._more)}
+  p._cur=d;d.classList.add('act');d.querySelector('summary').setAttribute('aria-expanded','true');p.firstChild.appendChild(d._more);p.classList.add('open');window.__jfix&&window.__jfix(d._more);
+  p.style.height='auto';const to=p.getBoundingClientRect().height;anim(p,from,to,relayout);
+  if(!rm){d._more.animate([{opacity:0},{opacity:1}],{duration:prev?380:520,delay:prev?60:140,easing:'ease-out',fill:'backwards'});
+    [...d._more.querySelectorAll('.m-g')].forEach((g,i)=>g.animate([{opacity:0,transform:'translateY(.8rem)'},{opacity:1,transform:'none'}],{duration:700,delay:200+i*70,easing:E,fill:'backwards'}))}};
+const hdr=()=>{const b=document.querySelector('.bar,header');return Math.min(110,(b?b.getBoundingClientRect().height:70)+30)};
+const glide=y=>{y=Math.max(0,y);if(Math.abs(y-scrollY)<28)return;
+  if(window.__lenis&&window.__lenis.scrollTo)window.__lenis.scrollTo(y,{duration:1.05,easing:k=>1-Math.pow(1-k,3)});else scrollTo({top:y,behavior:rm?'auto':'smooth'})};
+ds.forEach(d=>{const s=d.querySelector('summary');
+  s.addEventListener('click',e=>{if(!mq.matches)return;e.preventDefault();if(d.classList.contains('act')){closeRow(d._row);active=null;return}
+    const top=s.getBoundingClientRect().top;let shift=0;rows.forEach(p=>{if(p!==d._row&&p._cur){const r=p.getBoundingClientRect();if(r.top<top)shift+=r.height}});
+    const y=top+scrollY-shift-hdr();rows.forEach(p=>{if(p!==d._row)closeRow(p)});openIn(d);active=d;requestAnimationFrame(()=>glide(y))});
+  d.addEventListener('toggle',()=>{if(mq.matches)return;if(d.open){const top=s.getBoundingClientRect().top;let shift=0;ds.forEach(o=>{if(o!==d&&o.open){const r=o.getBoundingClientRect();if(r.top<top)shift+=r.height-o.querySelector('summary').getBoundingClientRect().height;o.open=false}});const y=top+scrollY-shift-hdr();requestAnimationFrame(()=>glide(y));if(d._sel){d._sel(0);const tb=d.querySelector('.m-tabs');if(tb)tb.scrollLeft=0}window.__jfix&&window.__jfix(d)}setTimeout(relayout,600)})});
+/* passage d'un format à l'autre sans rien perdre */
+const sw=()=>{if(mq.matches){const o=ds.find(d=>d.open);ds.forEach(d=>d.open=false);if(o){const p=o._row;p._cur=o;o.classList.add('act');p.firstChild.appendChild(o._more);p.classList.add('open');p.style.height='auto';active=o}}
+  else{rows.forEach(p=>{if(p._a)p._a.cancel();const d=p._cur;if(d){d.appendChild(d._more);d.classList.remove('act');d.open=true}p._cur=null;p.classList.remove('open');p.style.height='0px'})}relayout()};
+mq.addEventListener?mq.addEventListener('change',sw):mq.addListener(sw);})();
+</script>
+<script>
+/* Typographie : un mot court (le, la, de, à, et, un…) ne reste jamais seul en bout de ligne, il est lié au mot suivant */
+(()=>{const S='.lead,.prose p,.why p,.opt p,.opt li,.paths .more p,.paths .more li,.paths summary p,.paths h4,.faq .ans p,.faq summary,.results li span,.drawers .more p,.drawers summary p,.legal-item p,.pkeys li span,.promo-desc,.promo-txt h3,.lg li b,.subjects span,.week small,.steps li>span,.contact p,.callout p,.note,.foot p,footer p,p.eyebrow+h2:not([data-split])';
+const W='A-Za-zÀ-ÖØ-öø-ÿ0-9';
+/* liaison forte (jamais relâchée) : mots d'une ou deux lettres et articles ; liaison souple : prépositions plus longues, relâchées seulement si la ligne devient trop étirée */
+const RS=new RegExp("(^|[\\s\\u00a0(«“'’])(["+W+"]{1,2}|[Ll]es|[Dd]es|[Uu]ne|[Aa]ux|[Cc]es|[Ss]es|[Ss]on|[Nn]os|[Vv]os)[ ]+(?=\\S)","g");
+const WK="[Pp]ar|[Ss]ur|[Pp]our|[Aa]vec|[Dd]ans|[Ss]ans|[Ss]ous|[Vv]ers|[Cc]hez|[Cc]ette|[Dd]ont|[Ll]eurs?";
+const RW=new RegExp("(^|[\\s\\u00a0(«“'’])("+WK+")[ ]+(?=\\S)","g"),RR=new RegExp("(^|[\\s\\u00a0(«“'’])("+WK+")\\u00a0(?=\\S)","g");
+const each=(el,f)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue,nv=f(v);if(nv!==v)n.nodeValue=nv}};
+document.querySelectorAll(S).forEach(el=>each(el,v=>v.replace(RS,'$1$2 ').replace(RS,'$1$2 ').replace(RW,'$1$2 ').replace(RW,'$1$2 ').replace(/[  ]([:;!?»])/g,' $1').replace(/(«)[  ]/g,'$1 ')));
+window.__weak=(el,on)=>each(el,v=>on?v.replace(RW,'$1$2 ').replace(RW,'$1$2 '):v.replace(RR,'$1$2 ').replace(RR,'$1$2 '));
+window.__fitJ&&window.__fitJ();})();
+</script>
+<script>
+/* Justification soignée : pour chaque paragraphe visible, on mesure le plus grand écart entre deux mots.
+   S'il est trop large, on essaie une césure plus souple et un très léger réglage d'interlettrage (invisible à l'oeil),
+   puis on garde la combinaison qui donne les écarts les plus réguliers. */
+(()=>{const BR=.8;const SEL='.lead,.prose p,.why p,.opt p,.opt li,.paths .more p,.paths .more li,.faq .ans p,.results li span,.drawers .more p,.legal-item p,.pkeys li span,.promo-desc,.subjects li>span,.note,.steps li>span,.callout p,footer p';const LIM=.6;
+const gap=(el,want)=>{const fs=parseFloat(getComputedStyle(el).fontSize)||16,ws=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,r=document.createRange();
+  while(n=tw.nextNode()){const s=n.nodeValue,re=/[^\s  ]+/g;let m;while(m=re.exec(s)){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rs=r.getClientRects();if(rs.length)ws.push([rs[0].left,rs[rs.length-1].right,Math.round(rs[0].top),Math.round(rs[rs.length-1].top),n,m.index+m[0].length])}}
+  if(ws.length<3)return want?[]:0;const lastTop=ws[ws.length-1][3];let g=0;const bad=new Map();
+  for(let i=1;i<ws.length;i++){const a=ws[i-1],b=ws[i];if(Math.abs(b[2]-a[3])<4&&b[2]<lastTop-4){const d=(b[0]-a[1])/fs;if(d>g)g=d;if(d>BR)bad.set(a[3],1)}}
+  if(!want)return g;const ends=[];[...bad.keys()].forEach(k=>{const on=ws.filter(w=>Math.abs(w[2]-k)<4);if(on.length<2)return;let w=on[on.length-1];if(Math.abs(w[3]-w[2])>=4)w=on[on.length-2];ends.push([w[4],w[5]])});return ends};
+const V=[['jh',0,0],['',-.008,0],['jh',-.008,0],['',.008,0],['jh',.008,0],['',0,1],['jh',0,1],['jh',-.008,1],['jh',.008,1],['jh',-.016,1],['jh',.016,1]];
+const setW=(el,rel)=>{if(!!el._rel===!!rel)return;el._rel=!!rel;window.__weak&&window.__weak(el,!rel)};
+const unbr=el=>el.querySelectorAll('br.jbr').forEach(b=>b.remove());
+const fix=el=>{if(!el.getClientRects().length||getComputedStyle(el).textAlign!=='justify'&&!el.classList.contains('jh'))return;unbr(el);el.normalize();el.classList.remove('jh','jl');el.style.letterSpacing='';setW(el,0);
+  let g=gap(el);if(g<=LIM)return;const fs=parseFloat(getComputedStyle(el).fontSize)||16,base=parseFloat(getComputedStyle(el).letterSpacing)||0;let best=[g,null];
+  for(const v of V){el.classList.toggle('jh',v[0]==='jh');el.style.letterSpacing=v[1]?(base+v[1]*fs)+'px':'';setW(el,v[2]);const g2=gap(el);if(g2<best[0]-.04)best=[g2,v];if(g2<=LIM)break}
+  const v=best[1];el.classList.toggle('jh',!!v&&v[0]==='jh');el.style.letterSpacing=v&&v[1]?(base+v[1]*fs)+'px':'';setW(el,v&&v[2]);
+  if(gap(el)>BR)el.classList.add('jl')};
+const all=()=>[...document.querySelectorAll(SEL)];let dirty=new Set(all());
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&dirty.has(e.target)){dirty.delete(e.target);fix(e.target)}}),{rootMargin:'60% 0px'});
+all().forEach(el=>io.observe(el));
+window.__jgap=gap;window.__jfix=root=>{(root?[...root.querySelectorAll(SEL)]:all()).forEach(el=>{dirty.delete(el);fix(el)})};window.__fitJ=()=>{};
+let lw=innerWidth,to;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(to);to=setTimeout(()=>{all().forEach(el=>{dirty.add(el);io.unobserve(el);io.observe(el)})},220)},{passive:true});
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)requestAnimationFrame(()=>window.__jfix(d))}));
+const legal=document.getElementById('mentions-legales');if(legal)new MutationObserver(()=>{if(legal.classList.contains('open'))requestAnimationFrame(()=>window.__jfix(legal))}).observe(legal,{attributes:true,attributeFilter:['class']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>all().forEach(el=>{dirty.add(el);io.unobserve(el);io.observe(el)}));})();
 </script>
 </body></html>
